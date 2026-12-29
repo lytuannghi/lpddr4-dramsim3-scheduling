@@ -1,5 +1,7 @@
 # LPDDR4-2133 Scheduling & Address-Mapping Evaluation (DRAMsim3 + gem5)
 
+[![CI](https://github.com/lytuannghi/lpddr4-dramsim3-scheduling/actions/workflows/ci.yml/badge.svg)](https://github.com/lytuannghi/lpddr4-dramsim3-scheduling/actions/workflows/ci.yml)
+
 Cycle-accurate memory controller modeling, **Strict Head-of-Line (HoL) FCFS** scheduler implementation, address-mapping exploration, and **RISC-V 4-core closed-loop gem5** evaluation targeting **LPDDR4-2133 x32** (`1024 MiB`, 30-bit `[29:0]` physical address space) for AI inference (`Qwen2.5-0.5B` 24-layer decode) and CPU workloads.
 
 Extended, verified, and consolidated by **Lý Tuấn Nghi** (`lytuannghi`). Built atop open-source **DRAMsim3** (`umd-memsys/DRAMsim3`) and **gem5 v26.0.0.0**, with companion microarchitecture notes referencing `jiayi-wang98/lpddr4_memory_controller`.
@@ -8,9 +10,9 @@ Extended, verified, and consolidated by **Lý Tuấn Nghi** (`lytuannghi`). Buil
 
 ## Key Contributions & Verified Results
 
-1. **DRAMsim3 Fixes & Strict HoL FCFS Scheduler (`src/command_queue.cc`):**
+1. **DRAMsim3 Fixes & Strict HoL FCFS Scheduler ([`src/command_queue.cc`](https://github.com/lytuannghi/lpddr4-dramsim3-scheduling/blob/main/src/command_queue.cc#L192-L210)):**
    - Fixed 5 configuration/accounting edge cases in DRAMsim3 (including refresh/timing/stats handling and 30-bit `1024 MiB` channel sizing).
-   - Implemented an **18-line Strict HoL FCFS** policy (`GetHeadIfReady()`), ensuring younger row hits never bypass an older command across banks (`PER_RANK` queue structure), validated alongside FR-FCFS.
+   - Implemented an **18-line Strict HoL FCFS** policy ([`GetHeadIfReady()`](https://github.com/lytuannghi/lpddr4-dramsim3-scheduling/blob/main/src/command_queue.cc#L200-L210), dispatched at [`command_queue.cc#L49`](https://github.com/lytuannghi/lpddr4-dramsim3-scheduling/blob/main/src/command_queue.cc#L49)), ensuring younger row hits never bypass an older command across banks (`PER_RANK` queue structure), validated alongside FR-FCFS.
    - Catch2 unit suite: **`458,849` assertions across `6` test cases — `All tests passed`**.
 2. **Bandwidth Sanity Check (M2, LPDDR4-2133 x32, 8.5333 GB/s theoretical peak):**
    - Sequential read (`REF` off): **`8.5333 GB/s` (`100.00%` peak)**, row hit `98.44%`.

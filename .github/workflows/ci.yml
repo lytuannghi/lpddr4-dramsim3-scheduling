@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+      - name: Configure and build DRAMsim3
+        run: |
+          mkdir -p build
+          cd build
+          cmake ..
+          make -j$(nproc)
+
+      - name: Run Catch2 unit test suite
+        run: ./build/dramsim3test
+
+      - name: Syntax-check Python scripts
+        run: |
+          python3 -m py_compile scripts/*.py
+          python3 -m py_compile experiments/closed_loop_gem5/scripts/*.py
+          python3 -m py_compile experiments/lpddr4_scheduling/scripts/*.py
