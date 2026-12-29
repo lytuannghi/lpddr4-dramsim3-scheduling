@@ -1,0 +1,100 @@
+Subject: [PATCH] mem: DRAMsim3: ask WillAcceptTransaction() before every request
+
+gem5 v26.0.0.0 decides whether to accept a packet by counting its
+outstanding requests against DRAMsim3's GetQueueSize(), and only asserts
+WillAcceptTransaction() afterwards. In the DRAMsim3 fork used by the
+LPDDR4 study, GetQueueSize() is only a capacity hint: a posted write gets
+its callback one cycle after it is accepted but keeps its write-buffer
+entry until it is drained, so gem5 undercounts and, under write traffic,
+would call AddTransaction() on a full write buffer (gem5.opt: assertion
+failure; gem5.fast: the fork stops the program with an error).
+
+With this patch the memory asks DRAMsim3 whether the read or write
+buffer has room before accepting a read or a write, remembers the address
+and type of a refused request, and sends the retry from tick() once
+DRAMsim3 would accept that request.
+
+Side effect: while a request waits, the check in tick() runs once per
+DRAMsim3 cycle and each refusal counts in num_read_rejects or
+num_write_rejects, so these counters are close to the number of DRAM
+cycles during which a request waited at the gem5 port.
+
+diff --git a/src/mem/dramsim3.cc b/src/mem/dramsim3.cc
+index c07a32a..879e440 100644
+--- a/src/mem/dramsim3.cc
++++ b/src/mem/dramsim3.cc
+@@ -57,7 +57,8 @@ DRAMsim3::DRAMsim3(const Params &p) :
+     write_cb(std::bind(&DRAMsim3::writeComplete,
+                        this, 0, std::placeholders::_1)),
+     wrapper(p.configFile, p.filePath, read_cb, write_cb),
+-    retryReq(false), retryResp(false), startTick(0),
++    retryReq(false), retryResp(false), retryAddr(0), retryIsWrite(false),
++    startTick(0),
+     nbrOutstandingReads(0), nbrOutstandingWrites(0),
+     sendResponseEvent([this]{ sendResponse(); }, name()),
+     tickEvent([this]{ tick(); }, name())
+@@ -144,9 +145,9 @@ DRAMsim3::tick()
+     if (system()->isTimingMode()) {
+         wrapper.tick();
+ 
+-        // is the connected port waiting for a retry, if so check the
+-        // state and send a retry if conditions have changed
+-        if (retryReq && nbrOutstanding() < wrapper.queueSize()) {
++        // is the connected port waiting for a retry, if so ask DRAMsim3
++        // whether the refused request would now be accepted
++        if (retryReq && wrapper.canAccept(retryAddr, retryIsWrite)) {
+             retryReq = false;
+             port.sendRetryReq();
+         }
+@@ -195,8 +196,11 @@ DRAMsim3::recvTimingReq(PacketPtr pkt)
+         return false;
+ 
+     // if we cannot accept we need to send a retry once progress can
+-    // be made
+-    bool can_accept = nbrOutstanding() < wrapper.queueSize();
++    // be made; ask DRAMsim3 itself: its queue size is only a capacity
++    // hint, as a posted write keeps its buffer entry after its
++    // callback, so counting outstanding requests undercounts
++    bool can_accept = (!pkt->isRead() && !pkt->isWrite()) ||
++        wrapper.canAccept(pkt->getAddr(), pkt->isWrite());
+ 
+     // keep track of the transaction
+     if (pkt->isRead()) {
+@@ -224,10 +228,6 @@ DRAMsim3::recvTimingReq(PacketPtr pkt)
+     }
+ 
+     if (can_accept) {
+-        // we should never have a situation when we think there is space,
+-        // and there isn't
+-        assert(wrapper.canAccept(pkt->getAddr(), pkt->isWrite()));
+-
+         DPRINTF(DRAMsim3, "Enqueueing address %lld\n", pkt->getAddr());
+ 
+         // @todo what about the granularity here, implicit assumption that
+@@ -238,6 +238,8 @@ DRAMsim3::recvTimingReq(PacketPtr pkt)
+         return true;
+     } else {
+         retryReq = true;
++        retryAddr = pkt->getAddr();
++        retryIsWrite = pkt->isWrite();
+         return false;
+     }
+ }
+diff --git a/src/mem/dramsim3.hh b/src/mem/dramsim3.hh
+index f8fd54a..54034d2 100644
+--- a/src/mem/dramsim3.hh
++++ b/src/mem/dramsim3.hh
+@@ -115,6 +115,13 @@ class DRAMsim3 : public AbstractMemory
+      */
+     bool retryResp;
+ 
++    /**
++     * Address and type of the last refused request, so that tick()
++     * can ask DRAMsim3 whether it would now be accepted.
++     */
++    Addr retryAddr;
++    bool retryIsWrite;
++
+     /**
+      * Keep track of when the wrapper is started.
+      */

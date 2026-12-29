@@ -1,0 +1,191 @@
+{
+ "milestone": "m02_sanity",
+ "base_config": "experiments/lpddr4_scheduling/configs/LPDDR4_2133_x32.ini",
+ "cycles": 0,
+ "cases": [
+  {
+   "id": "seq_read",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "pattern": "seq_read",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "1000000"
+    ]
+   }
+  },
+  {
+   "id": "seq_read_norefresh",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "pattern": "seq_read",
+    "refresh": "off"
+   },
+   "overrides": {
+    "timing.tREFI": 1000000000,
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "1000000"
+    ]
+   }
+  },
+  {
+   "id": "seq_write",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "pattern": "seq_write",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "seq_write",
+     "--n",
+     "1000000"
+    ]
+   }
+  },
+  {
+   "id": "seq_mixed30",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "pattern": "seq_mixed30",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "seq_mixed",
+     "--n",
+     "1000000",
+     "--write-ratio",
+     "0.3"
+    ]
+   }
+  },
+  {
+   "id": "rand_read",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "pattern": "rand_read",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "1000000"
+    ]
+   }
+  },
+  {
+   "id": "rand_read_norefresh",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "pattern": "rand_read",
+    "refresh": "off"
+   },
+   "overrides": {
+    "timing.tREFI": 1000000000,
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "1000000"
+    ]
+   }
+  },
+  {
+   "id": "seq_read_light",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "pattern": "seq_read_light",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "50000",
+     "--gap",
+     "100"
+    ]
+   }
+  },
+  {
+   "id": "rand_read_light",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "pattern": "rand_read_light",
+    "refresh": "on"
+   },
+   "overrides": {
+    "other.epoch_period": 100000
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "50000",
+     "--gap",
+     "100"
+    ]
+   }
+  }
+ ]
+}

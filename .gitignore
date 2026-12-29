@@ -1,0 +1,73 @@
+# project files
+build/
+debug_build/
+data/
+ext/SuperLU_MT_3.1/
+obj
+dramsim3
+dramsim3test
+dramsim3main
+*.log
+release
+.idea
+*.pyc
+*.vh
+.vs/
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Header dependency files written by the Makefile (-MMD)
+*.d
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# IDEs / Editors
+.vscode/
+
+# graphify knowledge-graph output
+graphify-out/
+
+# Output folders used by the examples of USER_GUIDE.md and README.md
+/out/
+/output/
+/traces/
+/sweep/
+/my_configs/
+/batch_out/
+/batch_*/
+
+# Generated study runs, raw traces, and third-party simulator builds
+/experiments/*/runs/
+/experiments/*/third_party/
+/build_cmdtrace/
+__pycache__/
+*.vcd
+desktop.ini
+Thumbs.db
+.DS_Store

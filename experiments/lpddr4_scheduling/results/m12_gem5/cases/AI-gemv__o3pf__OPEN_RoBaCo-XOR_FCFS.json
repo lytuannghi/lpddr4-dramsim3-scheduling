@@ -1,0 +1,97 @@
+{
+ "args": [
+  "4096 4096 1 1",
+  "4096 4096 1 2",
+  "4096 4096 1 3",
+  "4096 4096 1 4"
+ ],
+ "benchmarks": {
+  "gemv_int8": "9d1053a49c973e9e39b384db0753904f87f3ddf5a22901e027fd5e769848113a"
+ },
+ "case": "AI-gemv__o3pf__OPEN_RoBaCo-XOR_FCFS",
+ "command": "third_party/gem5/build/RISCV/gem5.opt -d runs/m12_gem5/AI-gemv__o3pf__OPEN_RoBaCo-XOR_FCFS gem5/system_riscv.py --dram-config runs/m12_gem5/AI-gemv__o3pf__OPEN_RoBaCo-XOR_FCFS/dram.ini --dram-outdir runs/m12_gem5/AI-gemv__o3pf__OPEN_RoBaCo-XOR_FCFS/dramsim3 --cpu-type o3 --prefetcher stride --cmd third_party/bench/riscv/gemv_int8 --args=4096 4096 1 1 --cmd third_party/bench/riscv/gemv_int8 --args=4096 4096 1 2 --cmd third_party/bench/riscv/gemv_int8 --args=4096 4096 1 3 --cmd third_party/bench/riscv/gemv_int8 --args=4096 4096 1 4",
+ "config_sha256": "076c823d18ddc635f107f2ce0bc7fe58b613c93dc6510531d222cf862ce8d521",
+ "dramsim3_in_gem5": {
+  "fork_commit": "2a219a2e208646ff422e507d6d2e2fc8cbedd84e",
+  "lib_sha256": "0a53a1d60884751674fc0ef415bd7df1318cf5d6a3b5aa602c3093e18cc417d7"
+ },
+ "exit_code": 0,
+ "gem5": {
+  "binary_sha256": "fd1b95b10bbdbfe7fb84b8222aca27d1e9af0909ea41b43183291737b2a71b48",
+  "patches": {
+   "0001-mem-DRAMsim3-ask-WillAcceptTransaction-before-every-request.patch": "5d2d143e3f3517a09183cd3c295ff21dccdf6ffb35c77437bb4999b5497149ed",
+   "0002-mem-DRAMsim3-wrapper-include-cstdint.patch": "344213dc7a37c283f946dba6cedcff809af34535200544685f10ca5114d6c31b",
+   "0003-arch-riscv-AT_RANDOM-points-to-the-random-bytes.patch": "d8adfbd2931f41f51264307ef8ed36bc1ba9d6ff8c923a2af23039831bdc1cd6"
+  },
+  "version": "v26.0.0.0"
+ },
+ "metrics": {
+  "act_cmds": 735744,
+  "cmdq_occ_avg": 6.8384365288912905,
+  "cmdq_occ_max": 52.0,
+  "cpu0.ipc": 1.528552,
+  "cpu0.numCycles": 56436008.0,
+  "cpu1.ipc": 1.530146,
+  "cpu1.numCycles": 56377236.0,
+  "cpu2.ipc": 1.532958,
+  "cpu2.numCycles": 56273834.0,
+  "cpu3.ipc": 1.528359,
+  "cpu3.numCycles": 56443167.0,
+  "drains_full": 30789,
+  "drains_idle": 4818,
+  "drains_threshold": 2290,
+  "dram_avg_bw_whole_run_gbps": 3.579454442599195,
+  "dram_bw_gbps": 3.5794576513737972,
+  "dram_cycles": 60238171,
+  "dram_read_cmds": 2107316,
+  "dram_write_cmds": 1051177,
+  "energy_per_bit_pj": 13.957370184104363,
+  "host_seconds": 2010.25,
+  "l2_miss_rate_pct": 99.44608919420759,
+  "l2_misses": 2095706.0,
+  "rdlat_avg_ns": 156.0185045515243,
+  "rdlat_max_ns": 8761.875,
+  "rdlat_p50_ns": 45.9375,
+  "rdlat_p95_ns": 564.375,
+  "rdlat_p99_ns": 1493.4375,
+  "read_rejects": 0,
+  "row_conflict_pct": 21.011796466557932,
+  "row_hit_pct": 76.75261292334604,
+  "sim_insts": 345061588.0,
+  "sim_seconds": 0.056443,
+  "status": "OK",
+  "turnarounds": 116810,
+  "write_rejects": 827
+ },
+ "milestone": "m12_gem5",
+ "options": [
+  "--cpu-type",
+  "o3",
+  "--prefetcher",
+  "stride"
+ ],
+ "overrides": {
+  "system.address_mapping": "rochrababgco",
+  "system.bank_xor": "true",
+  "system.row_buf_policy": "OPEN_PAGE",
+  "system.scheduler": "FCFS"
+ },
+ "program_output": [
+  "gemv_int8 rows=4096 cols=4096 passes=1 seed=1 bytes=16777216 checksum=12244004449328340 OK",
+  "gemv_int8 rows=4096 cols=4096 passes=1 seed=2 bytes=16777216 checksum=22740046652160935 OK",
+  "gemv_int8 rows=4096 cols=4096 passes=1 seed=3 bytes=16777216 checksum=15874470282169554 OK",
+  "gemv_int8 rows=4096 cols=4096 passes=1 seed=4 bytes=16777216 checksum=20835758179118411 OK"
+ ],
+ "tags": {
+  "config": "OPEN_RoBaCo-XOR_FCFS",
+  "cpu": "o3pf",
+  "groups": [
+   "G3"
+  ],
+  "mapping": "RoBaCo-XOR",
+  "row_policy": "OPEN_PAGE",
+  "scheduler": "FCFS",
+  "workload": "AI-gemv"
+ },
+ "workload": "AI-gemv"
+}

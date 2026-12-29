@@ -1,0 +1,264 @@
+{
+  "description": "M8 real-program CPU traces (DESIGN.md 5.4): data references recorded with DynamoRIO drmemtrace, filtered by a private L1D/L2 model, physical pages from a seeded random allocator",
+  "dynamorio": "DynamoRIO 11.3.0 (release_11.3.0-1), drmemtrace online + refdump",
+  "host": "Linux 7.0.0-38-generic; Intel(R) Core(TM) i9-14900; ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "glibc_tunables": "glibc.cpu.hwcaps=-ERMS,-FSRM:glibc.cpu.x86_rep_movsb_threshold=1099511627776:glibc.cpu.x86_rep_stosb_threshold=1099511627776:glibc.cpu.x86_non_temporal_threshold=1099511627776",
+  "address_layout": "setarch -R (no ASLR), env -i with a fixed environment",
+  "generator": "workloads/real/capture.sh",
+  "traces": [
+    {
+      "name": "stream",
+      "program": "STREAM 5.10 (McCalpin), STREAM_ARRAY_SIZE=2^20, NTIMES=10",
+      "args": [
+        "third_party/m08_real/build/stream"
+      ],
+      "stdout": "program.out",
+      "instruction_window": {
+        "skip_instructions": 30000000,
+        "warmup_instructions": 20000000,
+        "window_instructions": 10748970,
+        "traced_instructions": 30748970,
+        "traced_rep_string_iterations": 0
+      },
+      "cache": {
+        "line": 64,
+        "l1_size": 32768,
+        "l1_ways": 8,
+        "l2_size": 1048576,
+        "l2_ways": 16,
+        "replacement": "LRU",
+        "write_policy": "write-back, write-allocate",
+        "inclusion": "non-inclusive"
+      },
+      "page_allocator": {
+        "page_bytes": 4096,
+        "memory_bytes": 1073741824,
+        "seed": 1
+      },
+      "timing": {
+        "instr_ps": 1000.0,
+        "tck_ps": 937.5
+      },
+      "seed": 1,
+      "requests": 1819072,
+      "reads": 1294640,
+      "writes": 524432,
+      "read_fraction": 0.7117,
+      "llc_mpki": 120.443,
+      "dram_requests_per_kilo_instr": 169.232,
+      "offered_bandwidth_gbps": 10.831,
+      "last_cycle": 11465566,
+      "window_footprint_mib": 24.023,
+      "dram_footprint_mib": 24.001,
+      "l2_valid_lines_at_window_start": 16384,
+      "trace": "runs/m08_real/traces/stream.trace",
+      "sha256": "0c5ae4872e9a0bcdf255635dd2c9033d8aa55911b6a30f502bd116e72f0afdfd"
+    },
+    {
+      "name": "gap_bfs",
+      "program": "GAP benchmark suite v1.5 bfs, serial, Kronecker graph 2^21 vertices, degree 16",
+      "args": [
+        "third_party/m08_real/build/gapbs_bfs",
+        "-g",
+        "21",
+        "-n",
+        "16"
+      ],
+      "stdout": "program.out",
+      "instruction_window": {
+        "skip_instructions": 38180900000,
+        "warmup_instructions": 20000000,
+        "window_instructions": 145470000,
+        "traced_instructions": 165470000,
+        "traced_rep_string_iterations": 0
+      },
+      "cache": {
+        "line": 64,
+        "l1_size": 32768,
+        "l1_ways": 8,
+        "l2_size": 1048576,
+        "l2_ways": 16,
+        "replacement": "LRU",
+        "write_policy": "write-back, write-allocate",
+        "inclusion": "non-inclusive"
+      },
+      "page_allocator": {
+        "page_bytes": 4096,
+        "memory_bytes": 1073741824,
+        "seed": 2
+      },
+      "timing": {
+        "instr_ps": 1000.0,
+        "tck_ps": 937.5
+      },
+      "seed": 2,
+      "requests": 3056209,
+      "reads": 2613175,
+      "writes": 443034,
+      "read_fraction": 0.855,
+      "llc_mpki": 17.964,
+      "dram_requests_per_kilo_instr": 21.009,
+      "offered_bandwidth_gbps": 1.345,
+      "last_cycle": 155167961,
+      "window_footprint_mib": 202.988,
+      "dram_footprint_mib": 59.778,
+      "l2_valid_lines_at_window_start": 16384,
+      "trace": "runs/m08_real/traces/gap_bfs.trace",
+      "sha256": "d99cc5a814008cb25d79d589af6ff3cae9775ede8bb14299fd300f567e9142c6"
+    },
+    {
+      "name": "gap_pr",
+      "program": "GAP benchmark suite v1.5 pr, serial, Kronecker graph 2^21 vertices, degree 16",
+      "args": [
+        "third_party/m08_real/build/gapbs_pr",
+        "-g",
+        "21",
+        "-n",
+        "2"
+      ],
+      "stdout": "program.out",
+      "instruction_window": {
+        "skip_instructions": 38000000000,
+        "warmup_instructions": 20000000,
+        "window_instructions": 20000000,
+        "traced_instructions": 40000000,
+        "traced_rep_string_iterations": 0
+      },
+      "cache": {
+        "line": 64,
+        "l1_size": 32768,
+        "l1_ways": 8,
+        "l2_size": 1048576,
+        "l2_ways": 16,
+        "replacement": "LRU",
+        "write_policy": "write-back, write-allocate",
+        "inclusion": "non-inclusive"
+      },
+      "page_allocator": {
+        "page_bytes": 4096,
+        "memory_bytes": 1073741824,
+        "seed": 3
+      },
+      "timing": {
+        "instr_ps": 1000.0,
+        "tck_ps": 937.5
+      },
+      "seed": 3,
+      "requests": 2367321,
+      "reads": 2352727,
+      "writes": 14594,
+      "read_fraction": 0.9938,
+      "llc_mpki": 117.636,
+      "dram_requests_per_kilo_instr": 118.366,
+      "offered_bandwidth_gbps": 7.575,
+      "last_cycle": 21333207,
+      "window_footprint_mib": 22.375,
+      "dram_footprint_mib": 22.223,
+      "l2_valid_lines_at_window_start": 16384,
+      "trace": "runs/m08_real/traces/gap_pr.trace",
+      "sha256": "ff6a393979ee5029c0bd7f2a8c10a9f7d4472a244d03fe4e2c0abf4c9d66232e"
+    },
+    {
+      "name": "xz",
+      "program": "xz-utils 5.8.1, preset -6 (LZMA2, 8 MiB dictionary, bt4), one thread, enwik8",
+      "args": [
+        "third_party/m08_real/build/xz",
+        "-6",
+        "-T1",
+        "-c",
+        "third_party/m08_real/data/enwik8"
+      ],
+      "stdout": "/dev/null",
+      "instruction_window": {
+        "skip_instructions": 16000000000,
+        "warmup_instructions": 20000000,
+        "window_instructions": 250000000,
+        "traced_instructions": 270000000,
+        "traced_rep_string_iterations": 0
+      },
+      "cache": {
+        "line": 64,
+        "l1_size": 32768,
+        "l1_ways": 8,
+        "l2_size": 1048576,
+        "l2_ways": 16,
+        "replacement": "LRU",
+        "write_policy": "write-back, write-allocate",
+        "inclusion": "non-inclusive"
+      },
+      "page_allocator": {
+        "page_bytes": 4096,
+        "memory_bytes": 1073741824,
+        "seed": 4
+      },
+      "timing": {
+        "instr_ps": 1000.0,
+        "tck_ps": 937.5
+      },
+      "seed": 4,
+      "requests": 2006320,
+      "reads": 1218824,
+      "writes": 787496,
+      "read_fraction": 0.6075,
+      "llc_mpki": 4.875,
+      "dram_requests_per_kilo_instr": 8.025,
+      "offered_bandwidth_gbps": 0.514,
+      "last_cycle": 266666443,
+      "window_footprint_mib": 87.996,
+      "dram_footprint_mib": 26.286,
+      "l2_valid_lines_at_window_start": 16384,
+      "trace": "runs/m08_real/traces/xz.trace",
+      "sha256": "c3ec09395cb9a36333ad47c7667bfd1e9254ead189334bfa24617d1be2a8a664"
+    },
+    {
+      "name": "sort",
+      "program": "std::sort (libstdc++ introsort) of 2^25 random 64-bit keys (256 MiB)",
+      "args": [
+        "third_party/m08_real/build/sort_array",
+        "25",
+        "1"
+      ],
+      "stdout": "program.out",
+      "instruction_window": {
+        "skip_instructions": 2750000000,
+        "warmup_instructions": 20000000,
+        "window_instructions": 200000000,
+        "traced_instructions": 220000000,
+        "traced_rep_string_iterations": 0
+      },
+      "cache": {
+        "line": 64,
+        "l1_size": 32768,
+        "l1_ways": 8,
+        "l2_size": 1048576,
+        "l2_ways": 16,
+        "replacement": "LRU",
+        "write_policy": "write-back, write-allocate",
+        "inclusion": "non-inclusive"
+      },
+      "page_allocator": {
+        "page_bytes": 4096,
+        "memory_bytes": 1073741824,
+        "seed": 5
+      },
+      "timing": {
+        "instr_ps": 1000.0,
+        "tck_ps": 937.5
+      },
+      "seed": 5,
+      "requests": 2019511,
+      "reads": 1021505,
+      "writes": 998006,
+      "read_fraction": 0.5058,
+      "llc_mpki": 5.108,
+      "dram_requests_per_kilo_instr": 10.098,
+      "offered_bandwidth_gbps": 0.646,
+      "last_cycle": 213333323,
+      "window_footprint_mib": 18.258,
+      "dram_footprint_mib": 18.525,
+      "l2_valid_lines_at_window_start": 16384,
+      "trace": "runs/m08_real/traces/sort.trace",
+      "sha256": "b4c13ee0a5ac0d2f447d874f6f57cf1bc2c1067ee5672d0bea5c7629a2a1c252"
+    }
+  ]
+}

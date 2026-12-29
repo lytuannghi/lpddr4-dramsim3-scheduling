@@ -1,0 +1,276 @@
+{
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "binary_sha256": "2442f11bec6beca20b6c02d19edfe40f9707c9abc2a3745ab5fe42a047723454",
+ "case": "CPU__T400",
+ "command": "third_party/dramsim3/2a219a2e2086/build/dramsim3main runs/m12_more/CPU__T400/s4/config.ini -c 0 -t runs/traces/gen_cpu_mix_98b79773aeb72b9d.trace -o runs/m12_more/CPU__T400/s4",
+ "config_sha256": "4873117be74667ab68898a712d7ea74f747db9e497af88d5fb73d1b37047f42f",
+ "exit_code": 0,
+ "metrics": {
+  "accdelay_avg_cyc": 109.623284,
+  "accdelay_avg_ns": 102.77182875,
+  "accdelay_max_cyc": 5516,
+  "accdelay_max_ns": 5171.25,
+  "accdelay_p50_cyc": 0,
+  "accdelay_p50_ns": 0.0,
+  "accdelay_p95_cyc": 862,
+  "accdelay_p95_ns": 808.125,
+  "accdelay_p99_cyc": 2048,
+  "accdelay_p99_ns": 1920.0,
+  "act_cmds": 861198,
+  "active_cycles": 20223409,
+  "avg_power_mw": 561.3545762289465,
+  "bw_gbps": 3.375497797296852,
+  "cycles": 20223420,
+  "e2e_avg_cyc": 592.228609663856,
+  "e2e_avg_ns": 555.214321559865,
+  "e2e_max_cyc": 9265,
+  "e2e_max_ns": 8685.9375,
+  "e2e_p50_cyc": 266,
+  "e2e_p50_ns": 249.375,
+  "e2e_p95_cyc": 2185,
+  "e2e_p95_ns": 2048.4375,
+  "e2e_p99_cyc": 3734,
+  "e2e_p99_ns": 3500.625,
+  "energy_per_bit_pj": 20.78785542434597,
+  "energy_pj": 10642977528.75,
+  "exit_code": 0,
+  "rdlat_avg_cyc": 480.3636576573488,
+  "rdlat_avg_ns": 450.3409290537645,
+  "rdlat_max_cyc": 6707.0,
+  "rdlat_max_ns": 6287.8125,
+  "rdlat_p50_cyc": 245.0,
+  "rdlat_p50_ns": 229.6875,
+  "rdlat_p95_cyc": 1662.0,
+  "rdlat_p95_ns": 1558.125,
+  "rdlat_p99_cyc": 2694.0,
+  "rdlat_p99_ns": 2525.625,
+  "read_cmds": 700144,
+  "read_rejects": 1714101,
+  "reads_done": 700176,
+  "ref_cmds": 4856,
+  "row_conflict_pct": 77.18783880921839,
+  "row_hit_pct": 14.496169594243073,
+  "row_miss_pct": 8.315991596538536,
+  "status": "OK",
+  "tck_ns": 0.9375,
+  "turnarounds": 99145,
+  "util_pct": 39.55661481207248,
+  "warnings": "",
+  "write_buf_hits": 12,
+  "write_cmds": 299818,
+  "write_merges": 6,
+  "write_rejects": 2230,
+  "writes_done": 299824,
+  "wrlat_avg_cyc": 989.245915855619,
+  "wrlat_avg_ns": 927.4180461146428,
+  "wrlat_max_cyc": 5712.0,
+  "wrlat_max_ns": 5355.0,
+  "wrlat_p50_cyc": 870.0,
+  "wrlat_p50_ns": 815.625,
+  "wrlat_p95_cyc": 2123.0,
+  "wrlat_p95_ns": 1990.3125,
+  "wrlat_p99_cyc": 2823.0,
+  "wrlat_p99_ns": 2646.5625
+ },
+ "milestone": "m12_more",
+ "overrides": {
+  "system.address_mapping": "rochrababgco",
+  "system.row_buf_policy": "OPEN_PAGE",
+  "system.row_idle_timeout": 400,
+  "system.scheduler": "FRFCFS"
+ },
+ "seed": 4,
+ "simulator_commit": "2a219a2e208646ff422e507d6d2e2fc8cbedd84e",
+ "summary": {
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 109.623284,
+    "count": 1000000,
+    "max": 5516,
+    "p50": 0,
+    "p95": 862,
+    "p99": 2048
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 592.228609663856,
+    "count": 700176,
+    "max": 9265,
+    "p50": 266,
+    "p95": 2185,
+    "p99": 3734
+   },
+   "file": "<repo-root>/experiments/lpddr4_scheduling/runs/traces/gen_cpu_mix_98b79773aeb72b9d.trace",
+   "file_lines": 1000000,
+   "file_valid": 1000000,
+   "finished": true,
+   "finished_at_cycle": 20222154,
+   "lines": 1000000,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 1000000
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrababgco",
+    "bank_xor": false,
+    "bank_xor_row_shift": 0,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 8,
+    "output_prefix": "<repo-root>/experiments/lpddr4_scheduling/runs/m12_more/CPU__T400/s4/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "OPEN_PAGE",
+    "row_idle_timeout": 400,
+    "scheduler": "FRFCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 8,
+    "write_drain_when_idle": true
+   },
+   "counters": {
+    "num_act_cmds": 861198,
+    "num_cycles": 20223420,
+    "num_ondemand_pres": 777439,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 861191,
+    "num_rd_to_wr_turnarounds": 49573,
+    "num_read_cmds": 700144,
+    "num_read_rejects": 1714101,
+    "num_read_row_hits": 131023,
+    "num_reads_done": 700176,
+    "num_ref_cmds": 4856,
+    "num_refb_cmds": 0,
+    "num_row_conflicts": 777439,
+    "num_row_misses": 83759,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_timeout_pres": 59548,
+    "num_wr_to_rd_turnarounds": 49572,
+    "num_write_buf_hits": 12,
+    "num_write_cmds": 299818,
+    "num_write_drains_full": 4932,
+    "num_write_drains_idle": 9027,
+    "num_write_drains_threshold": 6535,
+    "num_write_merges": 6,
+    "num_write_rejects": 2230,
+    "num_write_row_hits": 14983,
+    "num_writes_done": 299824,
+    "write_drain_cycles": 1666175
+   },
+   "energy": {
+    "activate_pj": 4660157677.5,
+    "average_power_mw": 561.3545762289465,
+    "background_pj": 2047119239.2499998,
+    "energy_per_bit_pj": 20.78785542434597,
+    "read_pj": 2470108031.9999995,
+    "refresh_pj": 488785536.0,
+    "total_pj": 10642977528.75,
+    "write_pj": 976807043.9999999
+   },
+   "health": {
+    "max_stall_cycles": 338,
+    "pending_reads": 0,
+    "pending_writes": 0,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 480.3636576573488,
+     "count": 700164,
+     "max": 6707.0,
+     "p50": 245.0,
+     "p95": 1662.0,
+     "p99": 2694.0
+    },
+    "interarrival_latency": {
+     "avg": 20.222154,
+     "count": 1000000,
+     "max": 5068.0,
+     "p50": 3.0,
+     "p95": 20.0,
+     "p99": 589.0
+    },
+    "read_latency": {
+     "avg": 480.355442060282,
+     "count": 700176,
+     "max": 6707.0,
+     "p50": 245.0,
+     "p95": 1662.0,
+     "p99": 2694.0
+    },
+    "write_latency": {
+     "avg": 989.245915855619,
+     "count": 299818,
+     "max": 5712.0,
+     "p50": 870.0,
+     "p95": 2123.0,
+     "p99": 2823.0
+    }
+   },
+   "performance": {
+    "active_cycles": 20223409,
+    "bus_utilization_pct": 39.55661481207248,
+    "dram_average_bandwidth_gbps": 3.375497797296852,
+    "dram_bytes": 63997568.0,
+    "first_request_cycle": 11,
+    "last_data_cycle": 20223420
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 16.074742155382225,
+     "max": 64.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 5.222656207505951,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 8.811730656832523,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/lpddr4_scheduling/runs/m12_more/CPU__T400/s4/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 20223420,
+   "stop_reason": "trace done and memory idle"
+  }
+ },
+ "tags": {
+  "config": "T400",
+  "experiments": [
+   "E2"
+  ],
+  "workload": "CPU"
+ },
+ "trace": {
+  "args": [],
+  "generator": "workloads/gen_cpu_mix.py",
+  "generator_sha256": "9a5385fec63716646e0fc6503b5599e144a99d0144466e96e28a3db7cfd89238",
+  "lines": 1000000,
+  "seed": 4,
+  "sha256": "c2a67e4af2660c57bea58bfae16ee2f5359445a9efc3fc25b4a0a4a73f8d6d32"
+ },
+ "trace_sha256": "c2a67e4af2660c57bea58bfae16ee2f5359445a9efc3fc25b4a0a4a73f8d6d32"
+}

@@ -1,0 +1,284 @@
+{
+ "milestone": "m03_fcfs",
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "cycles": 0,
+ "seeds": [
+  1
+ ],
+ "cases": [
+  {
+   "id": "pp_1bank__FRFCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "pp_1bank",
+    "description": "two rows of one bank, alternating",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "pingpong",
+     "--n",
+     "4096",
+     "--banks",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "pp_8banks__FRFCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "pp_8banks",
+    "description": "two rows in each of 8 banks, alternating",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "pingpong",
+     "--n",
+     "16384",
+     "--banks",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "seq_read__FRFCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "seq_read",
+    "description": "sequential reads",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "rand_read__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "scenario": "rand_read",
+    "description": "random reads",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "war_64k__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "scenario": "war_64k",
+    "description": "random reads/writes on 64 KB (same-address reads and writes)",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_mixed",
+     "--n",
+     "20000",
+     "--footprint",
+     "65536",
+     "--write-ratio",
+     "0.5"
+    ]
+   }
+  },
+  {
+   "id": "tail_writes__FRFCFS",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "scenario": "tail_writes",
+    "description": "5 writes at the end of a trace",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "../../tests/regression/traces/tail_writes.trace"
+  },
+  {
+   "id": "pp_1bank__FCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "pp_1bank",
+    "description": "two rows of one bank, alternating",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "pingpong",
+     "--n",
+     "4096",
+     "--banks",
+     "1"
+    ]
+   }
+  },
+  {
+   "id": "pp_8banks__FCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "pp_8banks",
+    "description": "two rows in each of 8 banks, alternating",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "pingpong",
+     "--n",
+     "16384",
+     "--banks",
+     "8"
+    ]
+   }
+  },
+  {
+   "id": "seq_read__FCFS",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "scenario": "seq_read",
+    "description": "sequential reads",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "rand_read__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "scenario": "rand_read",
+    "description": "random reads",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "war_64k__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "scenario": "war_64k",
+    "description": "random reads/writes on 64 KB (same-address reads and writes)",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_mixed",
+     "--n",
+     "20000",
+     "--footprint",
+     "65536",
+     "--write-ratio",
+     "0.5"
+    ]
+   }
+  },
+  {
+   "id": "tail_writes__FCFS",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "scenario": "tail_writes",
+    "description": "5 writes at the end of a trace",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.scheduler": "FCFS"
+   },
+   "trace_file": "../../tests/regression/traces/tail_writes.trace"
+  }
+ ]
+}

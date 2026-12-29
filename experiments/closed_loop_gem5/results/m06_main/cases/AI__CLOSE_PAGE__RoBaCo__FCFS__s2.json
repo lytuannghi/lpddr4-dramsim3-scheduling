@@ -1,0 +1,235 @@
+{
+ "command": [
+  "<repo-root>/build/dramsim3main",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m06_main/AI__CLOSE_PAGE__RoBaCo__FCFS__s2/config.ini",
+  "-t",
+  "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_ai_decode_s2_5c7e590cae8a526e.trace",
+  "-c",
+  "0",
+  "-o",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m06_main/AI__CLOSE_PAGE__RoBaCo__FCFS__s2"
+ ],
+ "metrics": {
+  "case_id": "AI__CLOSE_PAGE__RoBaCo__FCFS",
+  "seed": 2,
+  "status": "OK",
+  "tag_workload": "AI",
+  "tag_row_policy": "CLOSE_PAGE",
+  "tag_mapping": "RoBaCo",
+  "tag_scheduler": "FCFS",
+  "cycles": 53075907,
+  "finished_at_cycle": 53073104,
+  "served_offered_pct": 99.995,
+  "runtime_us": 49758.663,
+  "reads_done": 1900544,
+  "writes_done": 256,
+  "bw_gbps": 2.4448,
+  "bus_util_pct": 28.65,
+  "row_hit_pct": 0.0,
+  "act_cmds": 1910097,
+  "pre_cmds": 9297,
+  "ref_cmds": 12746,
+  "refb_cmds": 0,
+  "srefe_cmds": 0,
+  "turnarounds": 234,
+  "write_drains": 8,
+  "dram_lat_avg_ns": 1343.35,
+  "dram_lat_p50_ns": 1254.38,
+  "dram_lat_p95_ns": 2626.88,
+  "dram_lat_p99_ns": 2714.06,
+  "ctrl_lat_p99_ns": 2714.06,
+  "e2e_lat_avg_ns": 24924026.31,
+  "e2e_lat_p50_ns": 24951830.62,
+  "e2e_lat_p95_ns": 47317285.31,
+  "e2e_lat_p99_ns": 49274947.5,
+  "e2e_below_p99_ns": 0.0,
+  "e2e_above_p99_ns": 0.0,
+  "e2e_above_avg_ns": 0.0,
+  "accept_delay_avg_cyc": 26582406.73,
+  "cmdq_avg": 18.35,
+  "rdbuf_avg": 32.0,
+  "wrbuf_avg": 0.0,
+  "avg_power_mw": 469.07,
+  "energy_per_bit_pj": 23.983
+ },
+ "summary": {
+  "errors": [],
+  "exit_code": 0,
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 26582406.731082175,
+    "count": 1900800,
+    "max": 53073103,
+    "p50": 26613918,
+    "p95": 50470443,
+    "p99": 52558681
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 26585628.06767378,
+    "count": 1900544,
+    "max": 53075906,
+    "p50": 26615286,
+    "p95": 50471771,
+    "p99": 52559944
+   },
+   "file": "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_ai_decode_s2_5c7e590cae8a526e.trace",
+   "file_lines": 1900800,
+   "file_valid": 1900800,
+   "finished": true,
+   "finished_at_cycle": 53073104,
+   "lines": 1900800,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 1900800
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrababgco",
+    "bank_xor": false,
+    "bank_xor_row_shift": 0,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 8,
+    "output_prefix": "<repo-root>/experiments/closed_loop_gem5/runs/m06_main/AI__CLOSE_PAGE__RoBaCo__FCFS__s2/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "CLOSE_PAGE",
+    "row_idle_timeout": 0,
+    "scheduler": "FCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 8,
+    "write_drain_when_idle": true
+   },
+   "counters": {
+    "num_act_cmds": 1910097,
+    "num_cycles": 53075907,
+    "num_ondemand_pres": 0,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 9297,
+    "num_rd_to_wr_turnarounds": 117,
+    "num_read_cmds": 1900544,
+    "num_read_rejects": 51172304,
+    "num_read_row_hits": 0,
+    "num_reads_done": 1900544,
+    "num_ref_cmds": 12746,
+    "num_refb_cmds": 0,
+    "num_row_conflicts": 0,
+    "num_row_misses": 1910097,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_timeout_pres": 0,
+    "num_wr_to_rd_turnarounds": 117,
+    "num_write_buf_hits": 0,
+    "num_write_cmds": 256,
+    "num_write_drains_full": 8,
+    "num_write_drains_idle": 0,
+    "num_write_drains_threshold": 0,
+    "num_write_merges": 0,
+    "num_write_rejects": 0,
+    "num_write_row_hits": 0,
+    "num_writes_done": 256,
+    "write_drain_cycles": 9057
+   },
+   "energy": {
+    "activate_pj": 10336012391.25,
+    "average_power_mw": 469.0744690769016,
+    "background_pj": 5015591293.5,
+    "energy_per_bit_pj": 23.983033398714937,
+    "read_pj": 6705119231.999999,
+    "refresh_pj": 1282961375.9999998,
+    "total_pj": 23340518340.750004,
+    "write_pj": 834048.0
+   },
+   "health": {
+    "max_stall_cycles": 321,
+    "pending_reads": 0,
+    "pending_writes": 0,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 1432.910122575431,
+     "count": 1900544,
+     "max": 5022.0,
+     "p50": 1338.0,
+     "p95": 2802.0,
+     "p99": 2895.0
+    },
+    "interarrival_latency": {
+     "avg": 27.921456228956227,
+     "count": 1900800,
+     "max": 1504.0,
+     "p50": 22.0,
+     "p95": 65.0,
+     "p99": 65.0
+    },
+    "read_latency": {
+     "avg": 1432.910122575431,
+     "count": 1900544,
+     "max": 5022.0,
+     "p50": 1338.0,
+     "p95": 2802.0,
+     "p99": 2895.0
+    },
+    "write_latency": {
+     "avg": 902.6640625,
+     "count": 256,
+     "max": 2269.0,
+     "p50": 849.0,
+     "p95": 1928.0,
+     "p99": 2125.0
+    }
+   },
+   "performance": {
+    "active_cycles": 53075905,
+    "bus_utilization_pct": 28.650288676189316,
+    "dram_average_bandwidth_gbps": 2.4448246337014883,
+    "dram_bytes": 121651200.0,
+    "first_request_cycle": 1,
+    "last_data_cycle": 53075906
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 18.346513004478663,
+     "max": 39.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 31.99897859493951,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 0.0016607912136103486,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/closed_loop_gem5/runs/m06_main/AI__CLOSE_PAGE__RoBaCo__FCFS__s2/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 53075907,
+   "stop_reason": "trace done and memory idle"
+  },
+  "status": "OK",
+  "warnings": []
+ }
+}

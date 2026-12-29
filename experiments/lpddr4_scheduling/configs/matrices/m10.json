@@ -1,0 +1,493 @@
+{
+ "milestone": "m10_gem5",
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "workloads": {
+  "CPU-mix": {
+   "cmd": [
+    "ptrchase",
+    "hashtable",
+    "qsort",
+    "stream"
+   ],
+   "args": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "AI-gemv": {
+   "cmd": [
+    "gemv_int8",
+    "gemv_int8",
+    "gemv_int8",
+    "gemv_int8"
+   ],
+   "args": [
+    "4096 4096 1 1",
+    "4096 4096 1 2",
+    "4096 4096 1 3",
+    "4096 4096 1 4"
+   ]
+  }
+ },
+ "options": [],
+ "cases": [
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoBaCo__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoBaCo__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoCoBa__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoCoBa__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__BaRoCo__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__BaRoCo__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoBaCo-XOR__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__OPEN_PAGE__RoBaCo-XOR__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoBaCo__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoBaCo__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoCoBa__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoCoBa__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__BaRoCo__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__BaRoCo__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoBaCo-XOR__FRFCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "CPU-mix__CLOSE_PAGE__RoBaCo-XOR__FCFS",
+   "workload": "CPU-mix",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoBaCo__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoBaCo__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoCoBa__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoCoBa__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__BaRoCo__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__BaRoCo__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoBaCo-XOR__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__OPEN_PAGE__RoBaCo-XOR__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "OPEN_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoBaCo__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoBaCo__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoCoBa__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoCoBa__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoCoBa",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrabgcoba",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__BaRoCo__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__BaRoCo__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "BaRoCo",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "chrabgbaroco",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoBaCo-XOR__FRFCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FRFCFS"
+   }
+  },
+  {
+   "id": "AI-gemv__CLOSE_PAGE__RoBaCo-XOR__FCFS",
+   "workload": "AI-gemv",
+   "tags": {
+    "row_policy": "CLOSE_PAGE",
+    "mapping": "RoBaCo-XOR",
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.address_mapping": "rochrababgco",
+    "system.bank_xor": "true",
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.scheduler": "FCFS"
+   }
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "command": [
+  "<repo-root>/build/dramsim3main",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/B4_batch__AI__16_FCFS__s2/config.ini",
+  "-t",
+  "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_ai_decode_s2_d5b7bf8160358705.trace",
+  "-c",
+  "0",
+  "-o",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/B4_batch__AI__16_FCFS__s2"
+ ],
+ "metrics": {
+  "case_id": "B4_batch__AI__16_FCFS",
+  "seed": 2,
+  "status": "OK",
+  "tag_survey": "B4_batch",
+  "tag_point": "16_FCFS",
+  "tag_workload": "AI",
+  "tag_batch": 16,
+  "tag_scheduler": "FCFS",
+  "cycles": 20763689,
+  "finished_at_cycle": 20763277,
+  "served_offered_pct": 99.998,
+  "runtime_us": 19465.958,
+  "reads_done": 2424832,
+  "writes_done": 512,
+  "bw_gbps": 7.974,
+  "bus_util_pct": 93.45,
+  "row_hit_pct": 97.73,
+  "act_cmds": 55378,
+  "pre_cmds": 55373,
+  "ref_cmds": 4986,
+  "refb_cmds": 0,
+  "srefe_cmds": 0,
+  "turnarounds": 38,
+  "write_drains": 16,
+  "dram_lat_avg_ns": 443.04,
+  "dram_lat_p50_ns": 445.31,
+  "dram_lat_p95_ns": 790.31,
+  "dram_lat_p99_ns": 947.81,
+  "ctrl_lat_p99_ns": 947.81,
+  "e2e_lat_avg_ns": 9733727.44,
+  "e2e_lat_p50_ns": 9733552.5,
+  "e2e_lat_p95_ns": 18492847.5,
+  "e2e_lat_p99_ns": 19271442.19,
+  "e2e_below_p99_ns": 0.0,
+  "e2e_above_p99_ns": 0.0,
+  "e2e_above_avg_ns": 0.0,
+  "accept_delay_avg_cyc": 10381073.64,
+  "cmdq_avg": 20.04,
+  "rdbuf_avg": 32.0,
+  "wrbuf_avg": 0.0,
+  "avg_power_mw": 591.95,
+  "energy_per_bit_pj": 9.279
+ },
+ "summary": {
+  "errors": [],
+  "exit_code": 0,
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 10381073.643693844,
+    "count": 2425344,
+    "max": 20763276,
+    "p50": 10382044,
+    "p95": 19724768,
+    "p99": 20555753
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 10382642.604200209,
+    "count": 2424832,
+    "max": 20763688,
+    "p50": 10382456,
+    "p95": 19725704,
+    "p99": 20556205
+   },
+   "file": "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_ai_decode_s2_d5b7bf8160358705.trace",
+   "file_lines": 2425344,
+   "file_valid": 2425344,
+   "finished": true,
+   "finished_at_cycle": 20763277,
+   "lines": 2425344,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 2425344
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrababgco",
+    "bank_xor": false,
+    "bank_xor_row_shift": 0,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 8,
+    "output_prefix": "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/B4_batch__AI__16_FCFS__s2/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "OPEN_PAGE",
+    "row_idle_timeout": 0,
+    "scheduler": "FCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 8,
+    "write_drain_when_idle": true
+   },
+   "counters": {
+    "num_act_cmds": 55378,
+    "num_cycles": 20763689,
+    "num_ondemand_pres": 20958,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 55373,
+    "num_rd_to_wr_turnarounds": 19,
+    "num_read_cmds": 2424832,
+    "num_read_rejects": 18337933,
+    "num_read_row_hits": 2369847,
+    "num_reads_done": 2424832,
+    "num_ref_cmds": 4986,
+    "num_refb_cmds": 0,
+    "num_row_conflicts": 20958,
+    "num_row_misses": 34420,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_timeout_pres": 0,
+    "num_wr_to_rd_turnarounds": 19,
+    "num_write_buf_hits": 0,
+    "num_write_cmds": 512,
+    "num_write_drains_full": 16,
+    "num_write_drains_idle": 0,
+    "num_write_drains_threshold": 0,
+    "num_write_merges": 0,
+    "num_write_rejects": 0,
+    "num_write_row_hits": 445,
+    "num_writes_done": 512,
+    "write_drain_cycles": 6216
+   },
+   "energy": {
+    "activate_pj": 299664202.5,
+    "average_power_mw": 591.945603384832,
+    "background_pj": 2164778102.25,
+    "energy_per_bit_pj": 9.279280099633223,
+    "read_pj": 8554807296.0,
+    "refresh_pj": 501870816.0,
+    "total_pj": 11522788512.749998,
+    "write_pj": 1668096.0
+   },
+   "health": {
+    "max_stall_cycles": 304,
+    "pending_reads": 0,
+    "pending_writes": 0,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 472.57160619787265,
+     "count": 2424832,
+     "max": 1425.0,
+     "p50": 475.0,
+     "p95": 843.0,
+     "p99": 1011.0
+    },
+    "interarrival_latency": {
+     "avg": 8.560961661521004,
+     "count": 2425344,
+     "max": 535.0,
+     "p50": 8.0,
+     "p95": 16.0,
+     "p99": 16.0
+    },
+    "read_latency": {
+     "avg": 472.57160619787265,
+     "count": 2424832,
+     "max": 1425.0,
+     "p50": 475.0,
+     "p95": 843.0,
+     "p99": 1011.0
+    },
+    "write_latency": {
+     "avg": 530.755859375,
+     "count": 512,
+     "max": 2384.0,
+     "p50": 403.0,
+     "p95": 1103.0,
+     "p99": 2349.0
+    }
+   },
+   "performance": {
+    "active_cycles": 20763687,
+    "bus_utilization_pct": 93.44560048511616,
+    "dram_average_bandwidth_gbps": 7.974024574729912,
+    "dram_bytes": 155222016.0,
+    "first_request_cycle": 1,
+    "last_data_cycle": 20763688
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 20.044043185197005,
+     "max": 40.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 31.999489926862225,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 0.004026066851608112,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/B4_batch__AI__16_FCFS__s2/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 20763689,
+   "stop_reason": "trace done and memory idle"
+  },
+  "status": "OK",
+  "warnings": []
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "args": [
+  "",
+  "",
+  "",
+  ""
+ ],
+ "benchmarks": {
+  "hashtable": "ae4dcf6f330c5bffa6b8ce2fe859ab51e22206dacb1540c511da07b6b1cb27b9",
+  "ptrchase": "d14fbb4e269ff9a0bd988a9defe747fe085771c7fcb5457bf4dcba865f1e2c60",
+  "qsort": "917f3a5de332154e1df9d9aad9d49e9469dddac9650d7ad317851576d15fd7aa",
+  "stream": "2de613487ea069c10d065a6db1d0d5bd1054b79be17b00137a739f39c135ffa0"
+ },
+ "case": "CPU-mix__minor__XOR1",
+ "command": "third_party/gem5/build/RISCV/gem5.opt -d runs/m12_gem5/CPU-mix__minor__XOR1 gem5/system_riscv.py --dram-config runs/m12_gem5/CPU-mix__minor__XOR1/dram.ini --dram-outdir runs/m12_gem5/CPU-mix__minor__XOR1/dramsim3 --cmd third_party/bench/riscv/ptrchase --args= --cmd third_party/bench/riscv/hashtable --args= --cmd third_party/bench/riscv/qsort --args= --cmd third_party/bench/riscv/stream --args=",
+ "config_sha256": "5dd0f012e9180397be8f7046f5702e2f88398d90fcc34e40e2cd75912a9e431d",
+ "dramsim3_in_gem5": {
+  "fork_commit": "2a219a2e208646ff422e507d6d2e2fc8cbedd84e",
+  "lib_sha256": "0a53a1d60884751674fc0ef415bd7df1318cf5d6a3b5aa602c3093e18cc417d7"
+ },
+ "exit_code": 0,
+ "gem5": {
+  "binary_sha256": "fd1b95b10bbdbfe7fb84b8222aca27d1e9af0909ea41b43183291737b2a71b48",
+  "patches": {
+   "0001-mem-DRAMsim3-ask-WillAcceptTransaction-before-every-request.patch": "5d2d143e3f3517a09183cd3c295ff21dccdf6ffb35c77437bb4999b5497149ed",
+   "0002-mem-DRAMsim3-wrapper-include-cstdint.patch": "344213dc7a37c283f946dba6cedcff809af34535200544685f10ca5114d6c31b",
+   "0003-arch-riscv-AT_RANDOM-points-to-the-random-bytes.patch": "d8adfbd2931f41f51264307ef8ed36bc1ba9d6ff8c923a2af23039831bdc1cd6"
+  },
+  "version": "v26.0.0.0"
+ },
+ "metrics": {
+  "act_cmds": 11338460,
+  "cmdq_occ_avg": 1.4748187286667658,
+  "cmdq_occ_max": 35.0,
+  "cpu0.ipc": 0.059803,
+  "cpu0.numCycles": 528094371.0,
+  "cpu1.ipc": 0.161185,
+  "cpu1.numCycles": 281914948.0,
+  "cpu2.ipc": 0.570308,
+  "cpu2.numCycles": 153804660.0,
+  "cpu3.ipc": 0.202544,
+  "cpu3.numCycles": 342954899.0,
+  "drains_full": 77,
+  "drains_idle": 1533260,
+  "drains_threshold": 47156,
+  "dram_avg_bw_whole_run_gbps": 1.7360242660923835,
+  "dram_bw_gbps": 1.7360243800610842,
+  "dram_cycles": 563601250,
+  "dram_read_cmds": 10670106,
+  "dram_write_cmds": 3662298,
+  "energy_per_bit_pj": 24.980332922175315,
+  "host_seconds": 1748.34,
+  "l2_miss_rate_pct": 98.47599678789997,
+  "l2_misses": 10670149.0,
+  "rdlat_avg_ns": 76.68810872755154,
+  "rdlat_max_ns": 900.9375,
+  "rdlat_p50_ns": 64.6875,
+  "rdlat_p95_ns": 176.25,
+  "rdlat_p99_ns": 315.9375,
+  "read_rejects": 0,
+  "row_conflict_pct": 71.69840215348418,
+  "row_hit_pct": 21.216559304438118,
+  "sim_insts": 234201862.0,
+  "sim_seconds": 0.528094,
+  "status": "OK",
+  "turnarounds": 3601252,
+  "write_rejects": 0
+ },
+ "milestone": "m12_gem5",
+ "options": [],
+ "overrides": {
+  "system.address_mapping": "rochrababgco",
+  "system.bank_xor": "true",
+  "system.bank_xor_row_shift": 1,
+  "system.row_buf_policy": "OPEN_PAGE",
+  "system.scheduler": "FRFCFS"
+ },
+ "program_output": [
+  "ptrchase nodes=262144 hops=4194304 seed=1 bytes=16777216 cycle=262144 end=0 sum=549753716736 OK",
+  "hashtable slots=2097152 ops=1048576 seed=1 bytes=33554432 keys=662799 check=550366564203 OK",
+  "qsort n=524288 seed=1 bytes=2097152 min=-2147480552 median=-3590885 max=2147453853 sum=-627271342535 OK",
+  "stream n=1048576 ntimes=2 bytes=25165824 sum=4.325376e+07 errors=0 OK"
+ ],
+ "tags": {
+  "config": "XOR1",
+  "cpu": "minor",
+  "groups": [
+   "G5"
+  ],
+  "workload": "CPU-mix"
+ },
+ "workload": "CPU-mix"
+}

@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "m02_cases": 8,
+    "m06_cases": 32,
+    "m09_cases": 102,
+    "m12_cases": 36,
+    "m12_dma_cases": 10,
+    "m12_qwen_cases": 10,
+    "gem5_cases": 46
+  },
+  "spearman": {
+    "CPU-mix_minor_e2ep99": {
+      "n": 13,
+      "rho": 0.6099,
+      "p": 0.02688
+    },
+    "AI-gemv_minor_runtime": {
+      "n": 13,
+      "rho": 0.1981,
+      "p": 0.51654
+    },
+    "CPU-mix_o3pf_e2ep99": {
+      "n": 9,
+      "rho": 0.85,
+      "p": 0.0037
+    },
+    "AI-gemv_o3pf_runtime": {
+      "n": 9,
+      "rho": 0.6193,
+      "p": 0.07535
+    }
+  }
+}

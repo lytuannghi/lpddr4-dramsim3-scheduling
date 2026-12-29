@@ -1,0 +1,275 @@
+{
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "binary_sha256": "75d091acd25c89e631ea578eacc3d1c0d7031758e7f9d74258caab558dd570c4",
+ "case": "AI-Qwen0.5B__CLOSE_PAGE__RoCoBa__FCFS",
+ "command": "third_party/dramsim3/4007e700b5e5/build/dramsim3main runs/m08_real/AI-Qwen0.5B__CLOSE_PAGE__RoCoBa__FCFS/s1/config.ini -c 0 -t runs/traces/gen_ai_decode_33077e88b7f93994.trace -o runs/m08_real/AI-Qwen0.5B__CLOSE_PAGE__RoCoBa__FCFS/s1",
+ "config_sha256": "f20d8a761fd13b46813f786c15c7852da05cb8b86b8da44ba202d5c03501f937",
+ "exit_code": 0,
+ "metrics": {
+  "accdelay_avg_cyc": 63844534.25416119,
+  "accdelay_avg_ns": 59854250.86327611,
+  "accdelay_max_cyc": 127687749,
+  "accdelay_max_ns": 119707264.6875,
+  "accdelay_p50_cyc": 63844290,
+  "accdelay_p50_ns": 59854021.875,
+  "accdelay_p95_cyc": 121304208,
+  "accdelay_p95_ns": 113722695.0,
+  "accdelay_p99_cyc": 126411455,
+  "accdelay_p99_ns": 118510739.0625,
+  "act_cmds": 10921165,
+  "active_cycles": 127689802,
+  "avg_power_mw": 950.8833413073451,
+  "bw_gbps": 5.80896183184099,
+  "cycles": 127689804,
+  "e2e_avg_cyc": 63847551.772110075,
+  "e2e_avg_ns": 59857079.78635319,
+  "e2e_max_cyc": 127689803,
+  "e2e_max_ns": 119709190.3125,
+  "e2e_p50_cyc": 63847554,
+  "e2e_p50_ns": 59857081.875,
+  "e2e_p95_cyc": 121306033,
+  "e2e_p95_ns": 113724405.9375,
+  "e2e_p99_cyc": 126412253,
+  "e2e_p99_ns": 118511487.1875,
+  "energy_per_bit_pj": 20.461559735787475,
+  "energy_pj": 113829475761.0,
+  "exit_code": 0,
+  "rdlat_avg_cyc": 946.9473438199566,
+  "rdlat_avg_ns": 887.7631348312093,
+  "rdlat_max_cyc": 4653.0,
+  "rdlat_max_ns": 4362.1875,
+  "rdlat_p50_cyc": 773.0,
+  "rdlat_p50_ns": 724.6875,
+  "rdlat_p95_cyc": 2440.0,
+  "rdlat_p95_ns": 2287.5,
+  "rdlat_p99_cyc": 2897.0,
+  "rdlat_p99_ns": 2715.9375,
+  "read_cmds": 10863872,
+  "read_rejects": 116822150,
+  "reads_done": 10863872,
+  "ref_cmds": 30665,
+  "row_conflict_pct": 0.0,
+  "row_hit_pct": 0.0,
+  "row_miss_pct": 100.0,
+  "status": "OK",
+  "tck_ns": 0.9375,
+  "turnarounds": 746,
+  "util_pct": 68.0737714668866,
+  "warnings": "",
+  "write_buf_hits": 0,
+  "write_cmds": 1536,
+  "write_merges": 0,
+  "write_rejects": 192,
+  "writes_done": 1536,
+  "wrlat_avg_cyc": 1149.3072916666667,
+  "wrlat_avg_ns": 1077.4755859375,
+  "wrlat_max_cyc": 2025.0,
+  "wrlat_max_ns": 1898.4375,
+  "wrlat_p50_cyc": 1154.0,
+  "wrlat_p50_ns": 1081.875,
+  "wrlat_p95_cyc": 1609.0,
+  "wrlat_p95_ns": 1508.4375,
+  "wrlat_p99_cyc": 1733.0,
+  "wrlat_p99_ns": 1624.6875
+ },
+ "milestone": "m08_real",
+ "overrides": {
+  "system.address_mapping": "rochrabgcoba",
+  "system.row_buf_policy": "CLOSE_PAGE",
+  "system.scheduler": "FCFS"
+ },
+ "seed": 1,
+ "simulator_commit": "4007e700b5e5b429caf1466b87c5131f5814af67",
+ "summary": {
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 63844534.25416119,
+    "count": 10865408,
+    "max": 127687749,
+    "p50": 63844290,
+    "p95": 121304208,
+    "p99": 126411455
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 63847551.772110075,
+    "count": 10863872,
+    "max": 127689803,
+    "p50": 63847554,
+    "p95": 121306033,
+    "p99": 126412253
+   },
+   "file": "<repo-root>/experiments/lpddr4_scheduling/runs/traces/gen_ai_decode_33077e88b7f93994.trace",
+   "file_lines": 10865408,
+   "file_valid": 10865408,
+   "finished": true,
+   "finished_at_cycle": 127687750,
+   "lines": 10865408,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 10865408
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrabgcoba",
+    "bank_xor": false,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 8,
+    "output_prefix": "<repo-root>/experiments/lpddr4_scheduling/runs/m08_real/AI-Qwen0.5B__CLOSE_PAGE__RoCoBa__FCFS/s1/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "CLOSE_PAGE",
+    "scheduler": "FCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 8,
+    "write_drain_when_idle": true
+   },
+   "counters": {
+    "num_act_cmds": 10921165,
+    "num_cycles": 127689804,
+    "num_ondemand_pres": 0,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 55757,
+    "num_rd_to_wr_turnarounds": 373,
+    "num_read_cmds": 10863872,
+    "num_read_rejects": 116822150,
+    "num_read_row_hits": 0,
+    "num_reads_done": 10863872,
+    "num_ref_cmds": 30665,
+    "num_refb_cmds": 0,
+    "num_row_conflicts": 0,
+    "num_row_misses": 10921165,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_wr_to_rd_turnarounds": 373,
+    "num_write_buf_hits": 0,
+    "num_write_cmds": 1536,
+    "num_write_drains_full": 48,
+    "num_write_drains_idle": 0,
+    "num_write_drains_threshold": 0,
+    "num_write_merges": 0,
+    "num_write_rejects": 192,
+    "num_write_row_hits": 0,
+    "num_writes_done": 1536,
+    "write_drain_cycles": 31776
+   },
+   "energy": {
+    "activate_pj": 59097154106.25,
+    "average_power_mw": 950.8833413073451,
+    "background_pj": 13312960710.750002,
+    "energy_per_bit_pj": 20.461559735787475,
+    "read_pj": 38327740416.0,
+    "refresh_pj": 3086616240.0,
+    "total_pj": 113829475761.0,
+    "write_pj": 5004287.999999999
+   },
+   "health": {
+    "max_stall_cycles": 300,
+    "pending_reads": 0,
+    "pending_writes": 0,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 946.9473438199566,
+     "count": 10863872,
+     "max": 4653.0,
+     "p50": 773.0,
+     "p95": 2440.0,
+     "p99": 2897.0
+    },
+    "interarrival_latency": {
+     "avg": 11.751767628054097,
+     "count": 10865408,
+     "max": 973.0,
+     "p50": 5.0,
+     "p95": 55.0,
+     "p99": 77.0
+    },
+    "read_latency": {
+     "avg": 946.9473438199566,
+     "count": 10863872,
+     "max": 4653.0,
+     "p50": 773.0,
+     "p95": 2440.0,
+     "p99": 2897.0
+    },
+    "write_latency": {
+     "avg": 1149.3072916666667,
+     "count": 1536,
+     "max": 2025.0,
+     "p50": 1154.0,
+     "p95": 1609.0,
+     "p99": 1733.0
+    }
+   },
+   "performance": {
+    "active_cycles": 127689802,
+    "bus_utilization_pct": 68.0737714668866,
+    "dram_average_bandwidth_gbps": 5.80896183184099,
+    "dram_bytes": 695386112.0,
+    "first_request_cycle": 1,
+    "last_data_cycle": 127689803
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 46.27894032948786,
+     "max": 64.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 31.99959242634596,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 0.004377084015259354,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/lpddr4_scheduling/runs/m08_real/AI-Qwen0.5B__CLOSE_PAGE__RoCoBa__FCFS/s1/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 127689804,
+   "stop_reason": "trace done and memory idle"
+  }
+ },
+ "tags": {
+  "mapping": "RoCoBa",
+  "row_policy": "CLOSE_PAGE",
+  "scheduler": "FCFS",
+  "workload": "AI-Qwen0.5B"
+ },
+ "trace": {
+  "args": [
+   "--model",
+   "qwen05",
+   "--full"
+  ],
+  "generator": "workloads/gen_ai_decode.py",
+  "generator_sha256": "fce60753320c0c64bdf1386913d3415cd244ca54caaac3ca7b3941ea478df784",
+  "lines": 10865408,
+  "seed": 1,
+  "sha256": "2495f9ee4b53dbd1d989750dbc13e936a561f44ac6dae60b0b0ebd214accd741"
+ },
+ "trace_sha256": "2495f9ee4b53dbd1d989750dbc13e936a561f44ac6dae60b0b0ebd214accd741"
+}

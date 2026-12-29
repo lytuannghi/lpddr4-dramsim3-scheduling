@@ -1,0 +1,142 @@
+{
+ "milestone": "m04_mapping",
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "cycles": 0,
+ "seeds": [
+  1
+ ],
+ "cases": [
+  {
+   "id": "D_seq_read__CLOSE_PAGE__before_fix",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "part": "D",
+    "pattern": "seq_read",
+    "mapping": "RoBaCo",
+    "row_policy": "CLOSE_PAGE",
+    "timing": "before_fix"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "seq_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "D_rand_read__CLOSE_PAGE__before_fix",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "part": "D",
+    "pattern": "rand_read",
+    "mapping": "RoBaCo",
+    "row_policy": "CLOSE_PAGE",
+    "timing": "before_fix"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_read",
+     "--n",
+     "200000"
+    ]
+   }
+  },
+  {
+   "id": "D_pingpong_1b__CLOSE_PAGE__before_fix",
+   "seeds": [
+    1
+   ],
+   "tags": {
+    "part": "D",
+    "pattern": "pingpong_1b",
+    "mapping": "RoBaCo",
+    "row_policy": "CLOSE_PAGE",
+    "timing": "before_fix"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "pingpong",
+     "--banks",
+     "1",
+     "--n",
+     "20000"
+    ]
+   }
+  },
+  {
+   "id": "D_seq_mixed30__CLOSE_PAGE__before_fix",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "part": "D",
+    "pattern": "seq_mixed30",
+    "mapping": "RoBaCo",
+    "row_policy": "CLOSE_PAGE",
+    "timing": "before_fix"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "seq_mixed",
+     "--n",
+     "200000",
+     "--write-ratio",
+     "0.3"
+    ]
+   }
+  },
+  {
+   "id": "D_rand_mixed30__CLOSE_PAGE__before_fix",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "part": "D",
+    "pattern": "rand_mixed30",
+    "mapping": "RoBaCo",
+    "row_policy": "CLOSE_PAGE",
+    "timing": "before_fix"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE"
+   },
+   "trace": {
+    "gen": "workloads/gen_micro.py",
+    "args": [
+     "rand_mixed",
+     "--n",
+     "200000",
+     "--write-ratio",
+     "0.3"
+    ]
+   }
+  }
+ ]
+}

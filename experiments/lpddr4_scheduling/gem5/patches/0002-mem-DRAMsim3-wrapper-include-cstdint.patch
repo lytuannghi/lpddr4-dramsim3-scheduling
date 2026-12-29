@@ -1,0 +1,20 @@
+Subject: [PATCH] mem: DRAMsim3: include <cstdint> in dramsim3_wrapper.hh
+
+dramsim3_wrapper.hh uses uint64_t but includes only <functional> and
+<string>, which no longer bring in <cstdint> with GCC 13's libstdc++.
+dramsim3_wrapper.cc includes this header first, so gem5 v26.0.0.0 does
+not compile with DRAMsim3 enabled on GCC 13 ("'uint64_t' was not
+declared in this scope"); found by `build.sh --check`.
+
+diff --git a/src/mem/dramsim3_wrapper.hh b/src/mem/dramsim3_wrapper.hh
+index 41b1088..81bf0c0 100644
+--- a/src/mem/dramsim3_wrapper.hh
++++ b/src/mem/dramsim3_wrapper.hh
+@@ -44,6 +44,7 @@
+ #ifndef __MEM_DRAMSIM3_WRAPPER_HH__
+ #define __MEM_DRAMSIM3_WRAPPER_HH__
+ 
++#include <cstdint>
+ #include <functional>
+ #include <string>
+ 

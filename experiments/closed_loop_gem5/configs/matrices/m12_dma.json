@@ -1,0 +1,257 @@
+{
+ "milestone": "m12_dma",
+ "base_config": "experiments/lpddr4_scheduling/configs/LPDDR4_2133_x32.ini",
+ "cycles": 0,
+ "cases": [
+  {
+   "id": "AI__b2048__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 2048,
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "2048"
+    ]
+   }
+  },
+  {
+   "id": "AI__b2048__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 2048,
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "2048"
+    ]
+   }
+  },
+  {
+   "id": "AI__b512__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 512,
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "512"
+    ]
+   }
+  },
+  {
+   "id": "AI__b512__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 512,
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "512"
+    ]
+   }
+  },
+  {
+   "id": "AI__b256__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 256,
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "256"
+    ]
+   }
+  },
+  {
+   "id": "AI__b256__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 256,
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "256"
+    ]
+   }
+  },
+  {
+   "id": "AI__b128__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 128,
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "128"
+    ]
+   }
+  },
+  {
+   "id": "AI__b128__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 128,
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "128"
+    ]
+   }
+  },
+  {
+   "id": "AI__b64__FRFCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 64,
+    "scheduler": "FRFCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "64"
+    ]
+   }
+  },
+  {
+   "id": "AI__b64__FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "workload": "AI",
+    "dma_burst": 64,
+    "scheduler": "FCFS"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS"
+   },
+   "trace": {
+    "gen": "experiments/lpddr4_scheduling/workloads/gen_ai_decode.py",
+    "args": [
+     "--dma-burst",
+     "64"
+    ]
+   }
+  }
+ ]
+}

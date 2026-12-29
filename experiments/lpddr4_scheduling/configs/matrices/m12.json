@@ -1,0 +1,2542 @@
+{
+ "milestone": "m12_more",
+ "base_config": "configs/LPDDR4_2133_x32.ini",
+ "cycles": 0,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "cases": [
+  {
+   "id": "AI__REF",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__REF",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__REF",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__REF",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__REF",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__REF",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__REF",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__REF",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "config": "REF",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__XOR",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__XOR",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__XOR",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__XOR",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__XOR",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__XOR",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__XOR",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__XOR",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1",
+     "E5"
+    ],
+    "config": "XOR",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true"
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__XRB",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__XRB",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__XRB",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__XRB",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__XRB",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__XRB",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__XRB",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__XRB",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "XRB",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED"
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__REC16",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__REC16",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__REC16",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__REC16",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__REC16",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__REC16",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__REC16",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__REC16",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC16",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__REC32",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__REC32",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__REC32",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__REC32",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__REC32",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__REC32",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__REC32",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__REC32",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E1"
+    ],
+    "config": "REC32",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 32
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__CLOSE",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__CLOSE",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__CLOSE",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__CLOSE",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__CLOSE",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__CLOSE",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__CLOSE",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "CLOSE",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "CLOSE_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS"
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__T50",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__T50",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__T50",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__T50",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__T50",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__T50",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__T50",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T50",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 50
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__T100",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__T100",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__T100",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__T100",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__T100",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__T100",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__T100",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T100",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 100
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__T200",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__T200",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__T200",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__T200",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__T200",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__T200",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__T200",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T200",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 200
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__T400",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__T400",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__T400",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__T400",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__T400",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__T400",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__T400",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T400",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 400
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__T800",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__T800",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU-stream__T800",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__T800",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__T800",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__T800",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__T800",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E2"
+    ],
+    "config": "T800",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.row_idle_timeout": 800
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "AI__XOR1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "AI"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": []
+   }
+  },
+  {
+   "id": "CPU__XOR1",
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace": {
+    "gen": "workloads/gen_cpu_mix.py",
+    "args": []
+   }
+  },
+  {
+   "id": "AI-Qwen0.5B__XOR1",
+   "seeds": [
+    1,
+    2
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "AI-Qwen0.5B"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace": {
+    "gen": "workloads/gen_ai_decode.py",
+    "args": [
+     "--model",
+     "qwen05",
+     "--full"
+    ]
+   }
+  },
+  {
+   "id": "CPU-stream__XOR1",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU-stream"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace_file": "runs/m08_real/traces/stream.trace"
+  },
+  {
+   "id": "CPU-gap_pr__XOR1",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU-gap_pr"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace_file": "runs/m08_real/traces/gap_pr.trace"
+  },
+  {
+   "id": "CPU-gap_bfs__XOR1",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU-gap_bfs"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace_file": "runs/m08_real/traces/gap_bfs.trace"
+  },
+  {
+   "id": "CPU-sort__XOR1",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU-sort"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace_file": "runs/m08_real/traces/sort.trace"
+  },
+  {
+   "id": "CPU-xz__XOR1",
+   "seeds": [
+    0
+   ],
+   "tags": {
+    "experiments": [
+     "E5"
+    ],
+    "config": "XOR1",
+    "workload": "CPU-xz"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.bank_xor_row_shift": 1
+   },
+   "trace_file": "runs/m08_real/traces/xz.trace"
+  },
+  {
+   "id": "MIX-ai0__REF",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REF",
+    "workload": "MIX",
+    "ai_rate": "0",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0__REC16",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16",
+    "workload": "MIX",
+    "ai_rate": "0",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0__REC16_FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16_FCFS",
+    "workload": "MIX",
+    "ai_rate": "0",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.25__REF",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REF",
+    "workload": "MIX",
+    "ai_rate": "0.25",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.25",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.25__REC16",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16",
+    "workload": "MIX",
+    "ai_rate": "0.25",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.25",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.25__REC16_FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16_FCFS",
+    "workload": "MIX",
+    "ai_rate": "0.25",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.25",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.5__REF",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REF",
+    "workload": "MIX",
+    "ai_rate": "0.5",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.5",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.5__REC16",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16",
+    "workload": "MIX",
+    "ai_rate": "0.5",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.5",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.5__REC16_FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16_FCFS",
+    "workload": "MIX",
+    "ai_rate": "0.5",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.5",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.75__REF",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REF",
+    "workload": "MIX",
+    "ai_rate": "0.75",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.75",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.75__REC16",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16",
+    "workload": "MIX",
+    "ai_rate": "0.75",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FRFCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.75",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  },
+  {
+   "id": "MIX-ai0.75__REC16_FCFS",
+   "seeds": [
+    1,
+    2,
+    3
+   ],
+   "tags": {
+    "experiments": [
+     "E4"
+    ],
+    "config": "REC16_FCFS",
+    "workload": "MIX",
+    "ai_rate": "0.75",
+    "cpu_load": "0.2"
+   },
+   "overrides": {
+    "system.row_buf_policy": "OPEN_PAGE",
+    "system.address_mapping": "rochrababgco",
+    "system.scheduler": "FCFS",
+    "system.bank_xor": "true",
+    "system.refresh_policy": "BANK_LEVEL_STAGGERED",
+    "system.cmd_queue_size": 16,
+    "other.e2e_split_addr": 805306368
+   },
+   "trace": {
+    "gen": "workloads/gen_mix_ai_cpu.py",
+    "args": [
+     "--ai-rate",
+     "0.75",
+     "--cpu-load",
+     "0.2",
+     "--cycles",
+     "20000000",
+     "--cpu-base",
+     "805306368"
+    ]
+   }
+  }
+ ]
+}

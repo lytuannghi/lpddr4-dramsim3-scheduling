@@ -1,0 +1,255 @@
+{
+ "command": [
+  "<repo-root>/build/dramsim3main",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m12_more/MIX-ai0.25__REC16__s1/config.ini",
+  "-t",
+  "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_mix_ai_cpu_s1_cd007fc08d3a99b8.trace",
+  "-c",
+  "0",
+  "-o",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m12_more/MIX-ai0.25__REC16__s1"
+ ],
+ "metrics": {
+  "case_id": "MIX-ai0.25__REC16",
+  "seed": 1,
+  "status": "OK",
+  "tag_experiments": "E4",
+  "tag_config": "REC16",
+  "tag_workload": "MIX",
+  "tag_ai_rate": "0.25",
+  "tag_cpu_load": "0.2",
+  "cycles": 20000247,
+  "finished_at_cycle": 19999969,
+  "served_offered_pct": 99.999,
+  "runtime_us": 18750.232,
+  "reads_done": 974710,
+  "writes_done": 149299,
+  "bw_gbps": 3.8365,
+  "bus_util_pct": 44.96,
+  "row_hit_pct": 57.78,
+  "act_cmds": 478669,
+  "pre_cmds": 478662,
+  "ref_cmds": 0,
+  "refb_cmds": 38461,
+  "srefe_cmds": 0,
+  "turnarounds": 64468,
+  "write_drains": 13529,
+  "dram_lat_avg_ns": 210.12,
+  "dram_lat_p50_ns": 86.25,
+  "dram_lat_p95_ns": 883.12,
+  "dram_lat_p99_ns": 1631.25,
+  "ctrl_lat_p99_ns": 1631.25,
+  "e2e_lat_avg_ns": 225.95,
+  "e2e_lat_p50_ns": 88.12,
+  "e2e_lat_p95_ns": 960.0,
+  "e2e_lat_p99_ns": 1893.75,
+  "e2e_below_p99_ns": 1693.12,
+  "e2e_above_p99_ns": 2120.62,
+  "e2e_above_avg_ns": 324.25,
+  "accept_delay_avg_cyc": 16.68,
+  "cmdq_avg": 10.38,
+  "rdbuf_avg": 1.64,
+  "wrbuf_avg": 4.76,
+  "avg_power_mw": 441.67,
+  "energy_per_bit_pj": 14.39
+ },
+ "summary": {
+  "errors": [],
+  "exit_code": 0,
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 16.681110204633594,
+    "count": 1124009,
+    "max": 3043,
+    "p50": 0,
+    "p95": 1,
+    "p99": 666
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 241.0106308543054,
+    "count": 974710,
+    "max": 6214,
+    "p50": 94,
+    "p95": 1024,
+    "p99": 2020
+   },
+   "e2e_read_latency_cycles_above_split": {
+    "avg": 345.867195673426,
+    "count": 349838,
+    "max": 6214,
+    "p50": 186,
+    "p95": 1254,
+    "p99": 2262
+   },
+   "e2e_read_latency_cycles_below_split": {
+    "avg": 182.30611069146963,
+    "count": 624872,
+    "max": 5976,
+    "p50": 32,
+    "p95": 845,
+    "p99": 1806
+   },
+   "e2e_split_addr": 805306368,
+   "file": "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_mix_ai_cpu_s1_cd007fc08d3a99b8.trace",
+   "file_lines": 1124009,
+   "file_valid": 1124009,
+   "finished": true,
+   "finished_at_cycle": 19999969,
+   "last_read_return_cycle_above_split": 19999949,
+   "last_read_return_cycle_below_split": 20000246,
+   "lines": 1124009,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 1124009
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrababgco",
+    "bank_xor": true,
+    "bank_xor_row_shift": 0,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 16,
+    "output_prefix": "<repo-root>/experiments/closed_loop_gem5/runs/m12_more/MIX-ai0.25__REC16__s1/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "OPEN_PAGE",
+    "row_idle_timeout": 0,
+    "scheduler": "FRFCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 8,
+    "write_drain_when_idle": true
+   },
+   "counters": {
+    "num_act_cmds": 478669,
+    "num_cycles": 20000247,
+    "num_ondemand_pres": 443989,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 478662,
+    "num_rd_to_wr_turnarounds": 32234,
+    "num_read_cmds": 974699,
+    "num_read_rejects": 369886,
+    "num_read_row_hits": 642931,
+    "num_reads_done": 974710,
+    "num_ref_cmds": 0,
+    "num_refb_cmds": 38461,
+    "num_row_conflicts": 443989,
+    "num_row_misses": 34680,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_timeout_pres": 0,
+    "num_wr_to_rd_turnarounds": 32234,
+    "num_write_buf_hits": 5,
+    "num_write_cmds": 149295,
+    "num_write_drains_full": 1504,
+    "num_write_drains_idle": 7421,
+    "num_write_drains_threshold": 4604,
+    "num_write_merges": 4,
+    "num_write_rejects": 0,
+    "num_write_row_hits": 6538,
+    "num_writes_done": 149299,
+    "write_drain_cycles": 273875
+   },
+   "energy": {
+    "activate_pj": 2590197626.25,
+    "average_power_mw": 441.66699505261107,
+    "background_pj": 2114937814.5000002,
+    "energy_per_bit_pj": 14.390226446990457,
+    "read_pj": 3438738071.9999995,
+    "refresh_pj": -348918191.99999994,
+    "total_pj": 8281358430.749999,
+    "write_pj": 486403110.0
+   },
+   "health": {
+    "max_stall_cycles": 239,
+    "pending_reads": 0,
+    "pending_writes": 0,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 224.12320137887875,
+     "count": 974705,
+     "max": 5330.0,
+     "p50": 92.0,
+     "p95": 942.0,
+     "p99": 1740.0
+    },
+    "interarrival_latency": {
+     "avg": 17.793424251941044,
+     "count": 1124009,
+     "max": 1187.0,
+     "p50": 17.0,
+     "p95": 32.0,
+     "p99": 32.0
+    },
+    "read_latency": {
+     "avg": 224.12205681689937,
+     "count": 974710,
+     "max": 5330.0,
+     "p50": 92.0,
+     "p95": 942.0,
+     "p99": 1740.0
+    },
+    "write_latency": {
+     "avg": 976.6431226765799,
+     "count": 149295,
+     "max": 6058.0,
+     "p50": 843.0,
+     "p95": 2194.0,
+     "p99": 3037.0
+    }
+   },
+   "performance": {
+    "active_cycles": 20000245,
+    "bus_utilization_pct": 44.95920924968669,
+    "dram_average_bandwidth_gbps": 3.8365191893065975,
+    "dram_bytes": 71935616.0,
+    "first_request_cycle": 1,
+    "last_data_cycle": 20000246
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 10.375082117735847,
+     "max": 128.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 1.6362710920520132,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 4.758653630627662,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/closed_loop_gem5/runs/m12_more/MIX-ai0.25__REC16__s1/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 20000247,
+   "stop_reason": "trace done and memory idle"
+  },
+  "status": "OK",
+  "warnings": []
+ }
+}

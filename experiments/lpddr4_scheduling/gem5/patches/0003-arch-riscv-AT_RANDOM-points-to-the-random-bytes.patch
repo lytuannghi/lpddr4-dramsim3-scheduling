@@ -1,0 +1,38 @@
+Subject: [PATCH] arch-riscv: AT_RANDOM points to the random bytes
+
+RiscvProcess::argsInit() copies the 16 AT_RANDOM bytes right below the
+stack base, but stores in the auxiliary vector the value of stack_top at
+that point, i.e. the bottom of the argument and environment strings. The
+program's argv strings therefore start at the address it was given as
+AT_RANDOM. glibc 2.44 (riscv-collab toolchain 2026.10.29) writes to the
+AT_RANDOM area at startup (the 16 bytes at AT_RANDOM change between the
+gem5 writing the strings and main()), which overwrote 16 bytes of the
+argument strings: a static RISC-V program run as `prog one two` saw
+garbage in argv[1] and argv[2] (found by the M10 smoke test: argv[2] at
+0x...f7e, argv[1] at 0x...f82, AT_RANDOM at 0x...f78). The same program
+prints its arguments correctly under QEMU 11.0.0.
+
+AT_RANDOM now holds the address where the random bytes are copied.
+
+diff --git a/src/arch/riscv/process.cc b/src/arch/riscv/process.cc
+index fb2630d..b047b9e 100644
+--- a/src/arch/riscv/process.cc
++++ b/src/arch/riscv/process.cc
+@@ -143,6 +143,8 @@ RiscvProcess::argsInit(int pageSize)
+ 
+     // Determine stack size and populate auxv
+     Addr stack_top = memState->getStackMin();
++    // the AT_RANDOM bytes are copied right below the stack base (below)
++    const Addr random_addr = stack_top - RandomBytes;
+     stack_top -= RandomBytes;
+     for (const std::string& arg: argv)
+         stack_top -= arg.size() + 1;
+@@ -159,7 +161,7 @@ RiscvProcess::argsInit(int pageSize)
+         auxv.emplace_back(gem5::auxv::Base, getBias());
+         auxv.emplace_back(gem5::auxv::Pagesz, PageBytes);
+         auxv.emplace_back(gem5::auxv::Secure, 0);
+-        auxv.emplace_back(gem5::auxv::Random, stack_top);
++        auxv.emplace_back(gem5::auxv::Random, random_addr);
+         auxv.emplace_back(gem5::auxv::Null, 0);
+     }
+     stack_top -= (1 + argv.size()) * addrSize +

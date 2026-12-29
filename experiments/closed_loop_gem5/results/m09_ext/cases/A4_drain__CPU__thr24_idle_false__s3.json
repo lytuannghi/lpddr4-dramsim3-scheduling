@@ -1,0 +1,238 @@
+{
+ "command": [
+  "<repo-root>/build/dramsim3main",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/A4_drain__CPU__thr24_idle_false__s3/config.ini",
+  "-t",
+  "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_cpu_mix_s3_168fa753c88e2cbf.trace",
+  "-c",
+  "0",
+  "-o",
+  "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/A4_drain__CPU__thr24_idle_false__s3"
+ ],
+ "metrics": {
+  "case_id": "A4_drain__CPU__thr24_idle_false",
+  "seed": 3,
+  "status": "WARNING",
+  "exit_code": 2,
+  "warnings_cnt": 1,
+  "tag_survey": "A4_drain",
+  "tag_point": "thr24_idle_false",
+  "tag_workload": "CPU",
+  "cycles": 20094036,
+  "finished_at_cycle": 20093690,
+  "served_offered_pct": 99.998,
+  "runtime_us": 18838.159,
+  "reads_done": 700617,
+  "writes_done": 299383,
+  "bw_gbps": 3.3974,
+  "bus_util_pct": 39.81,
+  "row_hit_pct": 15.42,
+  "act_cmds": 853654,
+  "pre_cmds": 853646,
+  "ref_cmds": 4825,
+  "refb_cmds": 0,
+  "srefe_cmds": 0,
+  "turnarounds": 97820,
+  "write_drains": 9756,
+  "dram_lat_avg_ns": 536.61,
+  "dram_lat_p50_ns": 314.06,
+  "dram_lat_p95_ns": 1715.62,
+  "dram_lat_p99_ns": 2678.44,
+  "ctrl_lat_p99_ns": 2678.44,
+  "e2e_lat_avg_ns": 663.71,
+  "e2e_lat_p50_ns": 367.5,
+  "e2e_lat_p95_ns": 2237.81,
+  "e2e_lat_p99_ns": 3602.81,
+  "e2e_below_p99_ns": 0.0,
+  "e2e_above_p99_ns": 0.0,
+  "e2e_above_avg_ns": 0.0,
+  "accept_delay_avg_cyc": 133.7,
+  "cmdq_avg": 19.29,
+  "rdbuf_avg": 6.79,
+  "wrbuf_avg": 13.83,
+  "avg_power_mw": 564.49,
+  "energy_per_bit_pj": 20.77
+ },
+ "summary": {
+  "errors": [],
+  "exit_code": 2,
+  "input": {
+   "accept_delay_cycles": {
+    "avg": 133.700685,
+    "count": 1000000,
+    "max": 4871,
+    "p50": 0,
+    "p95": 1023,
+    "p99": 2092
+   },
+   "checked_before_run": true,
+   "cycle_decrease": {
+    "count": 0,
+    "first_line": 0
+   },
+   "e2e_read_latency_cycles": {
+    "avg": 707.9624074208876,
+    "count": 700617,
+    "max": 10734,
+    "p50": 392,
+    "p95": 2387,
+    "p99": 3843
+   },
+   "file": "<repo-root>/experiments/closed_loop_gem5/runs/traces/gen_cpu_mix_s3_168fa753c88e2cbf.trace",
+   "file_lines": 1000000,
+   "file_valid": 1000000,
+   "finished": true,
+   "finished_at_cycle": 20093690,
+   "lines": 1000000,
+   "skipped": 0,
+   "type": "trace",
+   "unaligned": {
+    "count": 0,
+    "first_line": 0
+   },
+   "valid": 1000000
+  },
+  "memory": {
+   "config": {
+    "address_mapping": "rochrababgco",
+    "bank_xor": false,
+    "bank_xor_row_shift": 0,
+    "banks_per_rank": 8,
+    "channels": 1,
+    "cmd_queue_size": 8,
+    "output_prefix": "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/A4_drain__CPU__thr24_idle_false__s3/dramsim3",
+    "peak_bandwidth_gbps": 8.533333333333333,
+    "protocol": "LPDDR4",
+    "queue_structure": "PER_BANK",
+    "ranks": 1,
+    "read_buffer_size": 32,
+    "request_size_bytes": 64,
+    "row_buf_policy": "OPEN_PAGE",
+    "row_idle_timeout": 0,
+    "scheduler": "FRFCFS",
+    "tCK_ns": 0.9375,
+    "unified_queue": false,
+    "watchdog_cycles": 10000,
+    "write_buffer_size": 32,
+    "write_drain_threshold": 24,
+    "write_drain_when_idle": false
+   },
+   "counters": {
+    "num_act_cmds": 853654,
+    "num_cycles": 20094036,
+    "num_ondemand_pres": 820787,
+    "num_out_of_range_addrs": 0,
+    "num_pre_cmds": 853646,
+    "num_rd_to_wr_turnarounds": 48910,
+    "num_read_cmds": 700585,
+    "num_read_rejects": 2170021,
+    "num_read_row_hits": 135901,
+    "num_reads_done": 700617,
+    "num_ref_cmds": 4825,
+    "num_refb_cmds": 0,
+    "num_row_conflicts": 820787,
+    "num_row_misses": 32867,
+    "num_srefe_cmds": 0,
+    "num_srefx_cmds": 0,
+    "num_timeout_pres": 0,
+    "num_wr_to_rd_turnarounds": 48910,
+    "num_write_buf_hits": 21,
+    "num_write_cmds": 299361,
+    "num_write_drains_full": 7156,
+    "num_write_drains_idle": 0,
+    "num_write_drains_threshold": 2600,
+    "num_write_merges": 9,
+    "num_write_rejects": 3808,
+    "num_write_row_hits": 18308,
+    "num_writes_done": 299383,
+    "write_drain_cycles": 2056509
+   },
+   "energy": {
+    "activate_pj": 4619335207.5,
+    "average_power_mw": 564.4864655363413,
+    "background_pj": 2081903224.4999998,
+    "energy_per_bit_pj": 20.77042951334997,
+    "read_pj": 2471663880.0,
+    "refresh_pj": 485665200.0,
+    "total_pj": 10633885650.0,
+    "write_pj": 975318137.9999999
+   },
+   "health": {
+    "max_stall_cycles": 336,
+    "pending_reads": 0,
+    "pending_writes": 13,
+    "watchdog_tripped": false
+   },
+   "latency_cycles": {
+    "dram_read_latency": {
+     "avg": 572.3885905714563,
+     "count": 700596,
+     "max": 7264.0,
+     "p50": 335.0,
+     "p95": 1830.0,
+     "p99": 2857.0
+    },
+    "interarrival_latency": {
+     "avg": 20.09369,
+     "count": 1000000,
+     "max": 5487.0,
+     "p50": 2.0,
+     "p95": 22.0,
+     "p99": 579.0
+    },
+    "read_latency": {
+     "avg": 572.3714640095801,
+     "count": 700617,
+     "max": 7264.0,
+     "p50": 335.0,
+     "p95": 1830.0,
+     "p99": 2857.0
+    },
+    "write_latency": {
+     "avg": 1419.3779483633473,
+     "count": 299361,
+     "max": 11706.0,
+     "p50": 1202.0,
+     "p95": 3176.0,
+     "p99": 4614.0
+    }
+   },
+   "performance": {
+    "active_cycles": 20092808,
+    "bus_utilization_pct": 39.81309133098768,
+    "dram_average_bandwidth_gbps": 3.3973837935776157,
+    "dram_bytes": 63996544.0,
+    "first_request_cycle": 1227,
+    "last_data_cycle": 20094035
+   },
+   "queues": {
+    "cmd_queue": {
+     "avg_per_channel": 19.28784834465311,
+     "max": 64.0
+    },
+    "read_buffer": {
+     "avg_per_channel": 6.788454743487073,
+     "max": 32.0
+    },
+    "trans_queue": {
+     "avg_per_channel": 0.0,
+     "max": 0.0
+    },
+    "write_buffer": {
+     "avg_per_channel": 13.831894996107303,
+     "max": 32.0
+    }
+   }
+  },
+  "run": {
+   "config_file": "<repo-root>/experiments/closed_loop_gem5/runs/m09_ext/A4_drain__CPU__thr24_idle_false__s3/config.ini",
+   "cycles_requested": 0,
+   "cycles_simulated": 20094036,
+   "stop_reason": "trace done and memory idle"
+  },
+  "status": "WARNING",
+  "warnings": [
+   "13 write(s) acknowledged but never written to DRAM (write_drain_when_idle = false)"
+  ]
+ }
+}

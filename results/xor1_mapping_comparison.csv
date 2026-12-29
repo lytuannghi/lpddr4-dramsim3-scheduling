@@ -1,0 +1,2 @@
+source,ref_hashtable_M,xor_hashtable_M,xor1_hashtable_M,ref_stream_M,xor_stream_M,xor1_stream_M,xor_hashtable_delta_pct,xor_stream_delta_pct,xor1_hashtable_delta_pct,xor1_stream_delta_pct,fingerprint_note
+gem5_closed_loop_rerun_M12,190.410096,178.682968,173.55434,99.813537,88.909249,87.683019,-6.2,-10.9,-8.9,-12.2,"Same rerun harness, gem5 binary, libdramsim3, and benchmarks; see results/gem5_closed_loop_results.csv."
