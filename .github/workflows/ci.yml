@@ -15,12 +15,12 @@ jobs:
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y cmake g++
 
-      - name: Configure and build DRAMsim3
+      - name: Configure and build DRAMsim3 and unit tests
         run: |
           mkdir -p build
           cd build
           cmake ..
-          make -j$(nproc)
+          make -j$(nproc) dramsim3main dramsim3test
 
       - name: Run Catch2 unit test suite
         run: ./build/dramsim3test
